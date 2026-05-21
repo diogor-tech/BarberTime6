@@ -9,8 +9,8 @@
       </div>
 
       <nav class="menu">
-        <a href="/home" @click.prevent="$router.push('/home')">Inicio</a>
-        <a class="active" href="/about" @click.prevent="$router.push('/about')">Explorar</a>
+        <a href="/" @click.prevent="$router.push('/')">Inicio</a>
+        <a class="active" href="/explore" @click.prevent="$router.push('/explore')">Explorar</a>
         <a href="#">Agenda</a>
         <a href="#">Favoritas</a>
         <a href="#">Perfil</a>

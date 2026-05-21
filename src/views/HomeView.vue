@@ -18,8 +18,8 @@ const heroImage = 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?
       </div>
 
       <nav class="menu">
-        <a class="active" href="/home" @click.prevent="$router.push('/home')">Inicio</a>
-        <a href="/about" @click.prevent="$router.push('/about')">Explorar</a>
+        <a class="active" href="/" @click.prevent="$router.push('/')">Inicio</a>
+        <a href="/explore" @click.prevent="$router.push('/explore')">Explorar</a>
         <a href="#">Agenda</a>
         <a href="#">Favoritas</a>
         <a href="#">Perfil</a>
