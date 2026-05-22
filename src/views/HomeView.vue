@@ -1,5 +1,6 @@
 <script setup>
-const logo = new URL('../assets/Imagenes/logo/logo.png', import.meta.url).href
+import Sidebar from '@/components/Sidebar.vue'
+
 const perfil1 = new URL('../assets/Imagenes/fotodeperfil/PERFIL1.png', import.meta.url).href
 const img1 = new URL('../assets/Imagenes/barberias/urbanos.jpg', import.meta.url).href
 const img2 = new URL('../assets/Imagenes/barberias/alta.JPG.webp', import.meta.url).href
@@ -9,28 +10,7 @@ const heroImage = 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?
 
 <template>
   <div class="page-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-icon">
-          <img :src="logo" alt="Logo BarberTime" />
-        </div>
-        <h2>BarberTime</h2>
-      </div>
-
-      <nav class="menu">
-        <a class="active" href="/" @click.prevent="$router.push('/')">Inicio</a>
-        <a href="/explore" @click.prevent="$router.push('/explore')">Explorar</a>
-        <a href="#">Agenda</a>
-        <a href="#">Favoritas</a>
-        <a href="#">Perfil</a>
-      </nav>
-
-      <div class="premium-box">
-        <h3>Premium</h3>
-        <p>Obtén reservas prioritarias y promociones exclusivas.</p>
-        <button>Actualizar</button>
-      </div>
-    </aside>
+    <Sidebar />
 
     <main class="main-content">
       <header class="topbar">
@@ -185,86 +165,6 @@ body{
 .page-shell {
   display:flex;
   width:100%;
-}
-
-.sidebar{
-  width:280px;
-  min-height:100vh;
-  background:#272211;
-  padding:35px 25px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  position:fixed;
-  left:0;
-  top:0;
-  border-right:1px solid rgba(255,255,255,0.05);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.brand-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.brand h2{
-  font-size:1.5rem;
-}
-
-.menu{
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  margin-top:50px;
-}
-
-.menu a{
-  text-decoration:none;
-  color:#9ca3af;
-  padding:15px;
-  border-radius:14px;
-  transition:0.3s;
-  font-weight:500;
-}
-
-.menu a:hover,
-.menu .active{
-  background:#1f2937;
-  color:white;
-}
-
-.premium-box{
-  background:linear-gradient(135deg,#BF924B,#ffc465);
-  padding:25px;
-  border-radius:24px;
-}
-
-.premium-box h3{
-  margin-bottom:10px;
-  font-size:1.3rem;
-}
-
-.premium-box p{
-  font-size:0.95rem;
-  line-height:1.5;
-  margin-bottom:20px;
-}
-
-.premium-box button{
-  width:100%;
-  padding:14px;
-  border:none;
-  border-radius:14px;
-  background:black;
-  color:white;
-  cursor:pointer;
-  font-weight:600;
 }
 
 .main-content{
