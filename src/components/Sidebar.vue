@@ -23,11 +23,12 @@ const navigate = (link) => {
 
 <template>
   <aside class="sidebar">
-    <div class="brand">
+    <div class="brand" @click.prevent="router.push('/')">
       <div class="brand-icon">
         <img :src="logo" alt="Logo BarberTime" />
       </div>
-      <h2>BarberTime</h2>
+      <h2>Barber<span>Time</span>
+      </h2>
     </div>
 
     <nav class="menu">
@@ -43,7 +44,7 @@ const navigate = (link) => {
     </nav>
 
     <div class="premium-box">
-      <h3>Premium</h3>
+      <h3>PREMIUM</h3>
       <p>Obtén reservas prioritarias y promociones exclusivas.</p>
       <button>Actualizar</button>
     </div>
@@ -51,10 +52,25 @@ const navigate = (link) => {
 </template>
 
 <style scoped>
+
+@font-face {
+    font-family: 'FuenteBarbera';
+    src: url('../fonts/BARBERA.otf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FuenteBarber';
+    src: url('../fonts/BarberStreet.ttf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
 .sidebar {
   width: 280px;
   min-height: 100vh;
-  background: #272211;
+  background:#000000e3;
   padding: 35px 25px;
   display: flex;
   flex-direction: column;
@@ -62,13 +78,14 @@ const navigate = (link) => {
   position: fixed;
   left: 0;
   top: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 5px solid rgba(229, 255, 0, 0.041);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 14px;
+  cursor: pointer;
 }
 
 .brand-icon img {
@@ -79,6 +96,14 @@ const navigate = (link) => {
 
 .brand h2 {
   font-size: 1.5rem;
+  color: #ffffff;
+  -webkit-background-clip: text;                          
+  background-clip: text;                                                
+}
+
+.brand h2 span {
+  color: #BF924B;
+  font-weight: bold;
 }
 
 .menu {
@@ -89,6 +114,8 @@ const navigate = (link) => {
 }
 
 .menu a {
+  font-family: 'FuenteBarbera', sans-serif;
+  font-size: 1.4rem;
   text-decoration: none;
   color: #9ca3af;
   padding: 15px;
@@ -99,7 +126,7 @@ const navigate = (link) => {
 
 .menu a:hover,
 .menu .active {
-  background: #1f2937;
+  background: linear-gradient(to right,#32371f, #000000e3);
   color: white;
 }
 
@@ -110,11 +137,16 @@ const navigate = (link) => {
 }
 
 .premium-box h3 {
+  color: #000000e3;
+  font-family: 'FuenteBarber', sans-serif;
+  font-weight: normal;
   margin-bottom: 10px;
-  font-size: 1.3rem;
+  letter-spacing: 1px;
+  font-size: 1.5rem;
 }
 
 .premium-box p {
+  
   font-size: 0.95rem;
   line-height: 1.5;
   margin-bottom: 20px;

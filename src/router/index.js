@@ -22,17 +22,18 @@ const router = createRouter({
       component: () => import('../views/AgendaView.vue'),
     },
 
-        {
+    {
       path: '/favorites',
       name: 'favorites',
       component: () => import('../views/FavoritesView.vue'),
     },
 
-        {
+    {
       path: '/profile',
       name: 'profile',
       component: () => import('../views/ProfileView.vue'),
     },
+
   ],
 })
 

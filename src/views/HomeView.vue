@@ -1,5 +1,9 @@
 <script setup>
+import { ref } from 'vue'
 import Sidebar from '@/components/Sidebar.vue'
+import Login from '@/components/Login.vue' 
+
+const showLogin = ref(false)
 
 const perfil1 = new URL('../assets/Imagenes/fotodeperfil/PERFIL1.png', import.meta.url).href
 const img1 = new URL('../assets/Imagenes/barberias/urbanos.jpg', import.meta.url).href
@@ -15,13 +19,13 @@ const heroImage = 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?
     <main class="main-content">
       <header class="topbar">
         <div>
-          <h1>Encuentra tu barbería ideal</h1>
+          <h1 class="intro">Encuentra tu barbería ideal</h1>
           <p>Reserva cortes y servicios en toda la ciudad</p>
         </div>
 
         <div class="user-box">
           <input type="text" placeholder="Buscar barbería..." />
-          <div class="avatar" :style="{ backgroundImage: `url(${perfil1})` }"></div>
+            <div class="avatar" :style="{ backgroundImage: `url(${perfil1})` }" @click="showLogin = true"></div>
         </div>
       </header>
 
@@ -30,8 +34,8 @@ const heroImage = 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?
           <span class="badge">Top Barberías 2026</span>
 
           <h2>
-            Reserva tu próximo
-            <span>corte premium</span>
+            RESERVA TU PRÓXIMO
+            <span>CORTE PREMIUM</span>
           </h2>
 
           <p>
@@ -140,10 +144,28 @@ const heroImage = 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?
         </div>
       </section>
     </main>
+
+    <Login v-if="showLogin" @close="showLogin = false" />
+
   </div>
 </template>
 
 <style>
+
+@font-face {
+    font-family: 'FuenteBlesh';
+    src: url('../fonts/BleshForte.otf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'FuenteBarber';
+    src: url('../fonts/BarberStreet.ttf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
 *{
   margin:0;
   padding:0;
@@ -156,7 +178,7 @@ html, body {
 
 body{
   font-family:'Inter',sans-serif;
-  background:#0d1117;
+  background:linear-gradient(45deg, #111111, #000000);
   color:white;
   display:flex;
   min-height:100vh;
@@ -189,6 +211,10 @@ body{
   color:#9ca3af;
 }
 
+.intro{
+  font-family: 'FuenteBlesh', sans-serif;
+}
+
 .user-box{
   display:flex;
   align-items:center;
@@ -213,9 +239,20 @@ body{
   background-position:center;
 }
 
+.avatar{
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.avatar:hover{
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+}
+
 .hero-banner{
-  background:#272211;
+  background:#0e0e0e;
   border-radius:32px;
+  border: 1px solid rgba(255, 255, 255, 0.479);
   padding:50px;
   display:flex;
   align-items:center;
@@ -230,7 +267,7 @@ body{
   position:absolute;
   width:500px;
   height:500px;
-  background:rgba(245,158,11,0.12);
+  background:rgba(226, 226, 226, 0.12);
   border-radius:50%;
   top:-200px;
   right:-150px;
@@ -252,7 +289,10 @@ body{
 }
 
 .hero-info h2{
-  font-size:4rem;
+  font-family: 'FuenteBarber', sans-serif;
+  font-weight: normal;
+  font-size:3rem;
+  letter-spacing: 4px;
   line-height:1.1;
   margin-bottom:20px;
 }

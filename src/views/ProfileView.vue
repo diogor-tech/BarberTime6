@@ -1,10 +1,12 @@
 <script setup>
 import Sidebar from '@/components/Sidebar.vue'
+import Login from '@/components/Login.vue'
 </script>
 
 <template>
   <div class="page-shell">
     <Sidebar />
+    <Login />
   </div>
 </template>
 
